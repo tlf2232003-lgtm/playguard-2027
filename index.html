@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>PlayGuard2027 — Offline Google Play 2027 Manifest Auditor</title>
+  <meta name="description" content="Audit AndroidManifest.xml offline for Play's Jan 27 policies, Feb 1 16 KB page-size &amp; Trader Status, and Aug 25 Local Network / Manage Contacts deadlines." />
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/playguard-2027/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PlayGuard2027: Separate Jan 27, Feb 1 &amp; Aug 25 Google Play Deadlines Offline" />
+  <meta property="og:description" content="Scan AndroidManifest.xml &amp; Gradle configs locally for geofencing FGS, READ_CALL_LOG, API 35+ 16 KB readiness, and Trader Status rules. Zero uploads." />
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/playguard-2027/" />
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/playguard-2027/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PlayGuard2027: Separate Jan 27, Feb 1 &amp; Aug 25 Google Play Deadlines Offline" />
+  <meta name="twitter:description" content="Scan AndroidManifest.xml &amp; Gradle configs locally for geofencing FGS, READ_CALL_LOG, API 35+ 16 KB readiness, and Trader Status rules. Zero uploads." />
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/playguard-2027/og-image.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PlayGuard2027",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser (100% Offline Local)",
+        "url": "https://tlf2232003-lgtm.github.io/playguard-2027/",
+        "description": "Offline AndroidManifest.xml & Gradle scanner plus Trader Status checklist for Google Play's Jan 27, Feb 1, Mar 1, and Aug 25, 2027 policy milestones.",
+        "offers": { "@type": "Offer", "price": "19", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are Local Network Permission and Manage Contacts Permission due on January 27, 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Local Network Permission and Manage Contacts Permission have a deadline of August 25, 2027, not January 27, 2027."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will all individual developers' phone numbers and addresses become public on March 1, 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Starting March 1, 2027, only accounts declared as a trader display contact details to users. An individual account's phone and address are shown publicly only if declared as a trader. Developers not distributing in the EEA or UK may declare as non-trader."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can scanning AndroidManifest.xml prove 16 KB memory page-size compliance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Manifest and Gradle scanning can only flag targetSdk >= 35 and native library risk areas. Actual 16 KB ELF alignment must be verified on compiled .so binaries using APK Analyzer, readelf, or zipalign."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="card hero">
+      <div class="badge-row">
+        <span class="badge accent">100% Local &middot; Zero Upload &middot; CSP connect-src 'none'</span>
+        <span class="badge warn">Jan 27 &middot; Feb 1 &middot; Mar 1 &middot; Aug 25, 2027</span>
+        <span class="badge">Zero Unverified Affiliates</span>
+      </div>
+      <h1>Google Play 2027 Policy, 16 KB Page Size &amp; Trader Status Offline Auditor</h1>
+      <p class="lead">Offline <code>AndroidManifest.xml</code> &amp; Gradle policy auditor plus Play Console Trader Status checklist. Separates <strong>Jan 27, 2027</strong> policies from <strong>Feb 1, 2027</strong> (16 KB page sizes &amp; Trader declaration), <strong>Mar 1, 2027</strong> trader display, and <strong>Aug 25, 2027</strong> permissions — with zero uploads.</p>
+      <div class="alert warn">
+        <strong>Honest Scope Guardrail:</strong> Static manifest &amp; Gradle scanning flags permission and <code>targetSdk</code> risks, but it <strong>cannot</strong> replace Play Console account declarations and <strong>cannot</strong> prove 16 KB ELF alignment from native library filenames alone.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. Offline AndroidManifest.xml &amp; build.gradle Scanner</h2>
+      <p class="muted">Paste or load <code>AndroidManifest.xml</code>, <code>build.gradle</code> / <code>build.gradle.kts</code>, or app source files. Everything stays in your browser; pasted signing passwords or keys are auto-redacted before display or export.</p>
+      <div class="btn-row" style="margin-bottom: 10px;">
+        <button type="button" class="primary" id="btnLoadSample">Load Sample Manifest + Gradle</button>
+        <button type="button" id="btnClearFiles">Clear</button>
+        <label class="file-btn">Load Local Files (.xml, .gradle, .kts, .kt, .java)<input type="file" id="fileInput" multiple accept=".xml,.gradle,.kts,.kt,.java,.txt" /></label>
+      </div>
+      <div id="fileStatus" class="muted" style="margin-bottom: 8px;"></div>
+      <label for="codeInput">Paste AndroidManifest.xml, build.gradle(.kts), or Kotlin/Java snippets</label>
+      <textarea id="codeInput" rows="10" placeholder="Paste AndroidManifest.xml or build.gradle(.kts) here..."></textarea>
+
+      <div class="kpi-grid" id="scanKpiGrid" style="margin-top: 14px;"></div>
+
+      <div class="table-wrap" style="margin-top: 14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>File : Line</th>
+              <th>Deadline Bucket</th>
+              <th>Policy / Finding</th>
+              <th>Snippet (Redacted)</th>
+              <th>Official Action &amp; Scope</th>
+            </tr>
+          </thead>
+          <tbody id="findingsBody">
+            <tr><td colspan="5" class="muted">Paste files or click "Load Sample Manifest + Gradle" to run the offline scan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Play Console Trader Status &amp; 16 KB Verification Planner (Feb 1 / Mar 1, 2027)</h2>
+      <p class="muted">Manifest scanning cannot complete account-level declarations. Use this offline decision check based on Google Play's <a href="https://support.google.com/googleplay/android-developer/answer/17594752?hl=en" target="_blank" rel="noopener">Trader Status</a> and <a href="https://developer.android.com/guide/practices/page-sizes" target="_blank" rel="noopener">16 KB Page Sizes</a> docs.</p>
+      <div class="grid-2">
+        <div>
+          <label for="accountType">Play Console Account Type</label>
+          <select id="accountType">
+            <option value="individual">Individual (Personal) Account</option>
+            <option value="organization">Organization Account</option>
+          </select>
+        </div>
+        <div>
+          <label for="distRegion">App Distribution Region</label>
+          <select id="distRegion">
+            <option value="eea_uk">Includes EEA and/or United Kingdom</option>
+            <option value="outside_eea_uk">Outside EEA &amp; UK only</option>
+          </select>
+        </div>
+        <div>
+          <label for="traderDecl">Planned Trader Status Declaration (by Feb 1, 2027)</label>
+          <select id="traderDecl">
+            <option value="trader">Trader</option>
+            <option value="non_trader">Non-trader</option>
+            <option value="undeclared">Not declared yet</option>
+          </select>
+        </div>
+        <div>
+          <label for="targetSdkSelect">App targetSdkVersion</label>
+          <select id="targetSdkSelect">
+            <option value="37">Android 17 (API 37+)</option>
+            <option value="35" selected>Android 15–16 (API 35–36)</option>
+            <option value="34">Android 14 or lower (API &le; 34)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="traderSummary" style="margin-top: 14px;"></div>
+
+      <div class="table-wrap" style="margin-top: 12px;">
+        <table>
+          <thead><tr><th>Milestone Date</th><th>Applies to Your Profile?</th><th>Exact Official Rule</th></tr></thead>
+          <tbody id="milestoneBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Pro Offline Release &amp; Compliance Pack</h2>
+      <div class="badge-row" style="margin-bottom: 10px;">
+        <span class="badge accent" id="proPriceBadge">Pro $19 one-time</span>
+        <span class="badge">Offline .md, .json &amp; 2027 Deadline .ics Exports</span>
+      </div>
+      <p class="muted" id="proStatus">Enter unlock code (PLGD-PRO-XXXX) to enable redacted Markdown/JSON audit reports and the 4-milestone 2027 Play deadline calendar (.ics).</p>
+      <div class="btn-row" id="proUnlockRow" style="margin-bottom: 10px;">
+        <input type="text" id="unlockCode" placeholder="PLGD-PRO-XXXX" style="max-width: 220px;" />
+        <button type="button" class="primary" id="btnUnlockPro">Unlock Pro</button>
+        <a id="checkoutLink" href="https://soldevtools.sell.app" target="_blank" rel="noopener" class="file-btn">Get Pro Offline Pack</a>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btnExportMd" disabled>Export Audit Report (.md)</button>
+        <button type="button" id="btnExportJson" disabled>Export Findings (.json)</button>
+        <button type="button" id="btnExportIcs" disabled>Export 2027 Play Deadlines (.ics)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Official Primary Sources</h2>
+      <ul class="muted">
+        <li><a href="https://developer.android.com/distribute/play-policies" target="_blank" rel="noopener">Google Play Policy Updates (Jan 27 &amp; Aug 25, 2027 timelines)</a></li>
+        <li><a href="https://developer.android.com/guide/practices/page-sizes" target="_blank" rel="noopener">Android Developers — Support 16 KB page sizes (Feb 1, 2027 for API 35+)</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/17594752?hl=en" target="_blank" rel="noopener">Google Play Console Help — Trader Status declaration (Feb 1 / Mar 1, 2027)</a></li>
+      </ul>
+      <p class="muted" id="affiliateDisclosure" style="margin-top: 10px;"></p>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/affiliates.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
